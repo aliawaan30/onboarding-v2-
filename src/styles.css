@@ -1647,3 +1647,22 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .finish-overlay { animation: none; }
 }
+
+/* Business step 4: name and suburb boxes that fill the look-up prompt. */
+.biz-block {
+  margin-top: 6px;
+}
+
+.biz-block .field-label {
+  margin-top: 14px;
+}
+
+.biz-field {
+  display: block;
+  width: 100%;
+  margin-bottom: 4px;
+}
+
+.biz-block > .copybox {
+  margin-top: 16px;
+}

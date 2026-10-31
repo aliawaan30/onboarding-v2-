@@ -17,6 +17,8 @@ export interface PromptDef {
   text: (c: Ctx) => string
   /** Step 10 lets them swap the brand inside the prompt. */
   brandPicker?: boolean
+  /** Business step 4: two boxes fill [BUSINESS] and [WHERE] inside the prompt. */
+  bizFields?: boolean
   /**
    * For a message that needs an attachment: what to send instead from a phone,
    * where the agent fetches the file itself rather than the student attaching it.
@@ -411,31 +413,43 @@ const BUSINESS_OVERRIDES: Record<number, Partial<StepDef>> = {
     ],
   },
   1: {
+    title: 'Create your co-founder',
     expect: () => 'a brand new agent that replies "awesome, let\'s get started". That is your co-founder before any of its training.',
   },
   4: {
+    title: 'It looks you up',
+    time: '~7 min',
+    videoLabel: '',
+    body: (c) => [
+      `Before ${c.agent} asks you a single question, it goes and does its homework. It finds your business on Google, reads your reviews, checks your website and looks at who you compete with. Just like a consultant would before a first meeting.`,
+      '1. Type your business name and your suburb in the boxes below. The message fills itself in.',
+      `2. Copy it, send it to ${c.agent}, then grab a coffee. It takes about 5 to 7 minutes.`,
+    ],
     prompts: [
       {
         label: 'Send this message',
+        bizFields: true,
         text: () =>
-          `Before we start, tell me who you are, what you'll do for my business, and what you need to learn about my business first so you can really help.`,
+          "My business is [BUSINESS] in [WHERE]. Look me up before we start. Find my Google listing, my rating and reviews, my website and socials, and the competitors near me. Tell me what customers love about us, what my website is missing, and where you think I'm losing customers. Don't connect or change anything.",
       },
     ],
+    callout: () => 'Not on Google yet, or a brand new business? Send it anyway. It tells you what it found and what that means for you.',
     expect: (c) =>
-      `${c.agent} tells you who it is, what it will do for your business, and what it needs to learn about how you work. That is exactly what the next step covers.`,
+      `${c.agent} comes back with your rating and reviews, what customers love, what your website is missing and who you are up against. All real, nothing made up. If it cannot find you, it asks for your website or Google link.`,
+    gate: { kind: 'tick', label: 'Wow. Next' },
   },
   5: {
     videoLabel: '',
     time: '~15 min',
     title: 'The business interview',
     body: (c) => [
-      `The big one. Everything so far made ${c.agent} smart. This is where it learns how your business really runs.`,
+      `The big one. ${c.agent} has seen your business from the outside. Now it learns how it really runs on the inside, and at the end it tells you roughly what your business is leaking every month.`,
       'Download the file, give it to your agent, then send the message underneath. It will ask you questions about how your business operates: how money comes in, how customers find you, what you do by hand each week, and which tools you use. One question at a time, about 10 to 15 minutes.',
       'The more detail you share, the better it gets. Short answers get generic ideas. Long, specific answers get automations built for your business. Talk it through like you would with a new business partner. Voice notes are fine.',
       'At the very end it gives you a code. Paste that code in the box below to move on. Need a break halfway? Come back and send "Let\'s finish the interview" and it picks up where you left off.',
     ],
     expect: () =>
-      'a practical conversation about how your business runs. It ends with a summary of your business, its first look at the top three automations for you, and then your code.',
+      'a practical conversation about how your business runs. It ends with a summary of your business, a rough figure for what it is leaking each month, the top three fixes, and then your code.',
   },
   6: {
     videoLabel: '',
@@ -445,22 +459,28 @@ const BUSINESS_OVERRIDES: Record<number, Partial<StepDef>> = {
     ],
   },
   7: {
-    title: 'Get your business audit',
+    title: 'Find the money in your inbox',
+    time: '~10 min',
     body: (c) => [
-      `${c.agent} now knows how your business runs. Time for the full audit, the same thing a consultant would charge you for.`,
-      `1. Copy the message below and send it to ${c.agent}.`,
-      '2. Read it properly. It maps your business, then ranks the automations worth doing by time and money saved.',
-      '3. If anything is wrong or vague, tell it. It fixes the audit straight away.',
+      `This is where ${c.agent} starts earning its keep. It reads your last 30 days of email and finds the money slipping through: enquiries nobody answered, quotes never chased, invoices still unpaid. Then it drafts the replies for you.`,
+      `1. Send the first message. A Gmail box appears in the chat. Tap your account, then Allow. A Calendar box follows, do the same. Both are read only, so ${c.agent} can look but cannot send, delete or change anything.`,
+      '2. When it says you are connected, send the second message. It takes a few minutes.',
+      '3. Read it properly. It ends with your full business audit, ranked by money and time saved.',
     ],
     prompts: [
+      { label: '1. Send this first', text: () => 'Connect my Gmail and Google Calendar, read only.' },
       {
-        label: 'Send this message',
+        label: '2. Then send this',
         text: () =>
-          'Run my full business audit. Map how my business runs from first enquiry to getting paid, then show me the top automations ranked by time and money saved, and which you can build right now.',
+          "Find the money I'm leaving on the table. Look through my email from the last 30 days for enquiries nobody answered, quotes I never followed up, invoices still unpaid and anything urgent. Put a rough dollar value on what you find, and draft replies for the top 3 but don't send anything. Then run my full business audit.",
       },
     ],
+    footnote: () => [
+      'Use Outlook? Send "Connect my Outlook, read only." instead of the first message.',
+      'Rather not connect your email yet? Send this instead: "Skip my inbox for now. Run my full business audit and draft replies to my latest Google reviews." You can connect it any time later.',
+    ],
     expect: () =>
-      'a map of how your business runs today, then a ranked list of automations with rough time or money saved, and which ones it can build now.',
+      'a list of real money it found in your inbox, with dates and rough values, three replies ready for you to check and send yourself, then your full business audit with the fixes ranked. If your inbox is clean, it says so honestly.',
   },
   8: {
     videoLabel: '',
@@ -485,21 +505,21 @@ const BUSINESS_OVERRIDES: Record<number, Partial<StepDef>> = {
   },
   10: {
     videoLabel: '',
-    title: 'See what it can do',
+    title: 'Watch it do its first job',
     time: 'Your first automation',
     body: (c) => [
       `You have built it. Now watch it work.`,
-      `${c.agent} builds the first automation from your audit, tests it, and shows you the result. If it needs one of your tools connected, like your email or calendar, it tells you exactly what to connect.`,
+      `${c.agent} picks the best automation from your audit that it can build today with what you have already connected, builds it, tests it and shows you the result. Bigger ones that need more tools stay on your plan for later.`,
     ],
     prompts: [
       {
         label: 'Send this message',
         text: () =>
-          'Build automation number one from my audit. Show me the plan first, tell me if you need anything connected, then build it, test it safely and show me the result.',
+          'Build my first automation now. Pick the highest value one from my audit that you can build today with what I have already connected. Show me the plan, build it, test it safely and show me the result.',
       },
     ],
     expect: () =>
-      'a short plan, then your first automation built and tested, with the test result. Nothing touches a real customer without your yes.',
+      'a short plan, then your first automation built and tested, with the test result. It runs from today. Nothing touches a real customer without your yes.',
   },
   11: {
     videoLabel: '',
@@ -513,7 +533,7 @@ const BUSINESS_OVERRIDES: Record<number, Partial<StepDef>> = {
 
 const BUSINESS_GATES: Record<number, Partial<StepDef['gate']>> = {
   5: {
-    help: 'Your co-founder sends this at the very end of the interview, right after its first look at your top three automations.',
+    help: 'Your co-founder sends this at the very end of the interview, right after what your business is leaking and the top three fixes.',
     stuck:
       'This code only comes at the very end of the business interview, on the last line of its final message. If the interview is finished and you missed it, send this: "Send me the code from the end of my business interview again." Do not ask for your SETUP CODE here, that is a different code for the last step.',
   },

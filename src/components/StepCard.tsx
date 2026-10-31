@@ -29,12 +29,30 @@ interface Props {
 
 const BRANDS = ['Nike', "McDonald's", 'IKEA', 'Apple']
 
+function readSaved(key: string): string {
+  try {
+    return window.localStorage.getItem(key) ?? ''
+  } catch {
+    return ''
+  }
+}
+
+function saveValue(key: string, value: string) {
+  try {
+    window.localStorage.setItem(key, value)
+  } catch {
+    // private mode: the boxes still work, they just do not remember
+  }
+}
+
 export const StepCard = forwardRef<HTMLElement, Props>(function StepCard(
   { step, ctx, status, firstName, setupCode, awaitingAgentName, justPassed, validate, onPass, onSaveAgentName },
   ref,
 ) {
   const [showDone, setShowDone] = useState(false)
   const [brand, setBrand] = useState(BRANDS[0])
+  const [bizName, setBizName] = useState(() => readSaved('ob-biz-name'))
+  const [bizWhere, setBizWhere] = useState(() => readSaved('ob-biz-where'))
 
   const locked = status === 'locked'
   const done = status === 'done'
@@ -98,6 +116,44 @@ export const StepCard = forwardRef<HTMLElement, Props>(function StepCard(
           ))}
 
           {step.prompts?.map((p, i) => {
+            if (p.bizFields) {
+              const text = p
+                .text(ctx)
+                .replace('[BUSINESS]', bizName.trim() || '[your business name]')
+                .replace('[WHERE]', bizWhere.trim() || '[your suburb and city]')
+              return (
+                <div key={i} className="biz-block">
+                  <label className="field-label" htmlFor={`biz-name-${step.n}`}>
+                    Your business name
+                  </label>
+                  <input
+                    id={`biz-name-${step.n}`}
+                    className="field biz-field"
+                    value={bizName}
+                    placeholder="For example: Harbour Plumbing"
+                    autoComplete="organization"
+                    onChange={(e) => {
+                      setBizName(e.target.value)
+                      saveValue('ob-biz-name', e.target.value)
+                    }}
+                  />
+                  <label className="field-label" htmlFor={`biz-where-${step.n}`}>
+                    Suburb and city
+                  </label>
+                  <input
+                    id={`biz-where-${step.n}`}
+                    className="field biz-field"
+                    value={bizWhere}
+                    placeholder="For example: Marrickville, Sydney"
+                    onChange={(e) => {
+                      setBizWhere(e.target.value)
+                      saveValue('ob-biz-where', e.target.value)
+                    }}
+                  />
+                  <CopyBox label={p.label} text={text} />
+                </div>
+              )
+            }
             if (p.brandPicker) {
               const text = p.text(ctx).replace('[BRAND]', activeBrand)
               return (
