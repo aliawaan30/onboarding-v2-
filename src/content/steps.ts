@@ -129,9 +129,10 @@ export const STEPS: StepDef[] = [
     videoLabel: 'Blake, 1 min, screen',
     body: () => [
       'You are about to create your AI co-founder.',
-      '1. In Base44, click Superagents, then Create. If it shows you options, click Skip.',
-      '2. A chat opens and your new agent asks something like "Hi there, what are you working on today?"',
-      '3. Copy the message below, paste it into that chat and send it. That is all for this step.',
+      '1. In Base44, in the left menu under Explore, click Personal Agent. Already have an agent? Click its name at the top left and choose Create new agent.',
+      '2. If it asks where to talk, click Continue here. If it asks you to connect Google or Microsoft, click Connect later.',
+      '3. A chat opens and your new agent says hello, something like "What should we take off your plate first?"',
+      '4. Copy the message below, paste it into that chat and send it. That is all for this step.',
     ],
     prompts: [
       {
@@ -153,9 +154,9 @@ export const STEPS: StepDef[] = [
     videoLabel: 'Blake, 1 min, screen',
     body: () => [
       'Right now your agent forgets you the second you close the chat. One quick setting fixes that for good. Watch it, then follow these three taps.',
-      '1. In the left sidebar, under Agent Settings, click More.',
+      '1. In the left sidebar, click More.',
       '2. Click Memory.',
-      '3. Click Change access in the top right and switch it to Shared. Done.',
+      '3. Click Change access in the top right, then pick Shared memory. Done.',
       'Now send the message below and your agent will confirm the setting worked.',
     ],
     prompts: [
@@ -315,7 +316,7 @@ export const STEPS: StepDef[] = [
       },
     ],
     expect: (c) =>
-      `${c.agent} says both are live. Then check for yourself: open its Automations page and you should see two, one on your check-in days and one on Sunday. If they are not there, ask it to set them up again.`,
+      `${c.agent} says both are live. Then check for yourself: click Workflows in the left sidebar and you should see two, one on your check-in days and one on Sunday. If they are not there, ask it to set them up again.`,
     gate: { kind: 'tick', label: 'Both are there. Next' },
   },
   {
@@ -479,7 +480,7 @@ const BUSINESS_OVERRIDES: Record<number, Partial<StepDef>> = {
       },
     ],
     expect: (c) =>
-      `${c.agent} says both are live. Then check for yourself: open its Automations page and you should see two, the daily brief and the weekly wrap. If they are not there, ask it to set them up again.`,
+      `${c.agent} says both are live. Then check for yourself: click Workflows in the left sidebar and you should see two, the daily brief and the weekly wrap. If they are not there, ask it to set them up again.`,
   },
   10: {
     videoLabel: '',
