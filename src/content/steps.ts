@@ -81,10 +81,10 @@ export const INTRO = {
   body: (c: Ctx) =>
     c.biz
       ? [
-          `${c.firstName}, in the next half hour you build your business its own AI chief of staff. Mine runs my entire company. It answers, builds, follows up and checks in on me every morning like a right hand who never sleeps.`,
+          `${c.firstName}, in the next half hour you build your business its own AI co-founder. Mine runs my entire company. It answers, builds, follows up and checks in on me every morning like a right hand who never sleeps.`,
           `Yours is about to do the same for your business. First it learns how your business really runs. Then it gets to work: a better website, every enquiry caught, quotes followed up, and time back in your week.`,
           `Nothing here is technical. If you can copy and paste, you are overqualified. Do it step by step and it is yours for good.`,
-          `One thing before you start. Finish this whole page to unlock the community. Your chief of staff holds your key and only hands it over once everything is genuinely done.`,
+          `One thing before you start. Finish this whole page to unlock the community. Your co-founder holds your key and only hands it over once everything is genuinely done.`,
         ]
       : [
           `${c.firstName}, in the next half hour you build the most valuable thing in this whole course. Your own super agent. Mine runs my entire agency. It finds the businesses, it builds the work I sell them, and it checks in on me every morning like a co-founder who never sleeps.`,
@@ -111,7 +111,7 @@ export const WATCH_BUSINESS: typeof WATCH = {
   time: '~1 min',
   videoLabel: '',
   body: () => [
-    'Today you build your business its own AI chief of staff. It learns how your business really runs, audits it like a consultant would, and builds your first automation with you.',
+    'Today you build your business its own AI co-founder. It learns how your business really runs, audits it like a consultant would, and builds your first automation with you.',
     'Watch the short video above on how this page works, then press the button.',
   ],
   gateLabel: "Got it. Let's build",
@@ -128,21 +128,22 @@ export const STEPS: StepDef[] = [
     time: '~2 min',
     videoLabel: 'Blake, 1 min, screen',
     body: () => [
-      'You are about to meet the thing that runs your business with you.',
-      'In Base44, click Superagents, then Create a new Superagent. When it asks what you want, paste the line below and send it. Nothing else yet.',
+      'You are about to create your AI co-founder.',
+      '1. In Base44, click Superagents, then Create. If it shows you options, click Skip.',
+      '2. A chat opens and your new agent asks something like "Hi there, what are you working on today?"',
+      '3. Copy the message below, paste it into that chat and send it. That is all for this step.',
     ],
     prompts: [
-      { label: 'Paste this when it asks', text: () => 'My co-founder for my AI agency.' },
-      { label: 'Then send this', text: () => 'Hey, you are my co-founder for my AI agency.' },
       {
-        label: 'And then this',
-        text: () =>
-          "In a moment I'm going to send you a couple of files that set you up properly. For now just reply, awesome, let's get started.",
+        label: 'Paste this into the chat',
+        text: (c) =>
+          (c.biz ? 'You are my AI co-founder for my business.' : 'You are my AI co-founder for my AI agency.') +
+          " In a moment I'm going to send you a couple of files that set you up properly. For now just reply: awesome, let's get started.",
       },
     ],
     callout: () =>
       'Base44 might name it something already. Ignore that. You name it properly in a few minutes.',
-    expect: () => 'a brand new agent that answers you. That is your co-founder before any of its training.',
+    expect: () => 'a brand new agent that replies "awesome, let\'s get started". That is your co-founder before any of its training.',
     gate: { kind: 'tick', label: "It's alive. Next" },
   },
   {
@@ -396,47 +397,40 @@ export const TOTAL_STEPS = STEPS.length
 const BUSINESS_OVERRIDES: Record<number, Partial<StepDef>> = {
   3: {
     body: () => [
-      'This file is who your chief of staff is. How it talks, how it works for your business, what it asks before it acts. It was written for you personally.',
+      'This file is who your co-founder is. How it talks, how it works for your business, what it asks before it acts. It was written for you personally.',
       'Download it below, upload it to your agent in the chat, then send the message underneath.',
     ],
   },
   9: {
     body: () => [
-      `From here on it is not an app you visit. It is a chief of staff in your pocket.`,
+      `From here on it is not an app you visit. It is a co-founder in your pocket.`,
       `In the left sidebar, click Channels and connect Telegram. Follow the steps on screen. If you would rather use WhatsApp, that works the same way.`,
       'Then message it from your phone.',
     ],
   },
   1: {
-    prompts: [
-      { label: 'Paste this when it asks', text: () => 'My AI chief of staff for my business.' },
-      { label: 'Then send this', text: () => 'Hey, you are my AI chief of staff for my business.' },
-      {
-        label: 'And then this',
-        text: () =>
-          "In a moment I'm going to send you a couple of files that set you up properly. For now just reply, awesome, let's get started.",
-      },
-    ],
-    expect: () => 'a brand new agent that answers you. That is your chief of staff before any of its training.',
+    expect: () => 'a brand new agent that replies "awesome, let\'s get started". That is your co-founder before any of its training.',
   },
   4: {
     prompts: [
       {
         label: 'Send this message',
         text: () =>
-          `Before we start, tell me who you are, what you'll do for my business, and where you think my business is losing the most time or customers right now.`,
+          `Before we start, tell me who you are, what you'll do for my business, and what you need to learn about my business first so you can really help.`,
       },
     ],
     expect: (c) =>
-      `${c.agent} tells you who it is and what it will do for your business. Not a generic AI answer. That is the brain working.`,
+      `${c.agent} tells you who it is, what it will do for your business, and what it needs to learn about how you work. That is exactly what the next step covers.`,
   },
   5: {
     videoLabel: '',
+    time: '~15 min',
     title: 'The business interview',
     body: (c) => [
-      `The big one. Everything so far made ${c.agent} smart. This is where it learns how your business really runs, like a consultant on a discovery call.`,
-      'Download the file, give it to your agent, then send the message underneath. It asks thirteen questions, one at a time: how money comes in, how customers find you, what you do by hand every week, and which tools you use.',
-      'At the very end it gives you a code. Paste that code in the box below to move on, so make sure you finish the whole interview.',
+      `The big one. Everything so far made ${c.agent} smart. This is where it learns how your business really runs.`,
+      'Download the file, give it to your agent, then send the message underneath. It will ask you questions about how your business operates: how money comes in, how customers find you, what you do by hand each week, and which tools you use. One question at a time, about 10 to 15 minutes.',
+      'The more detail you share, the better it gets. Short answers get generic ideas. Long, specific answers get automations built for your business. Talk it through like you would with a new business partner. Voice notes are fine.',
+      'At the very end it gives you a code. Paste that code in the box below to move on. Need a break halfway? Come back and send "Let\'s finish the interview" and it picks up where you left off.',
     ],
     expect: () =>
       'a practical conversation about how your business runs. It ends with a summary of your business, its first look at the top three automations for you, and then your code.',
@@ -517,7 +511,7 @@ const BUSINESS_OVERRIDES: Record<number, Partial<StepDef>> = {
 
 const BUSINESS_GATES: Record<number, Partial<StepDef['gate']>> = {
   5: {
-    help: 'Your chief of staff sends this at the very end of the interview, right after its first look at your top three automations.',
+    help: 'Your co-founder sends this at the very end of the interview, right after its first look at your top three automations.',
     stuck:
       'This code only comes at the very end of the business interview, on the last line of its final message. If the interview is finished and you missed it, send this: "Send me the code from the end of my business interview again." Do not ask for your SETUP CODE here, that is a different code for the last step.',
   },

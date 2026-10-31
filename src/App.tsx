@@ -168,7 +168,7 @@ export default function App() {
     const name = student?.agent_name?.trim()
     return {
       firstName: student?.first_name ?? '',
-      agent: name || (path === 'business' ? 'your chief of staff' : 'your co-founder'),
+      agent: name || 'your co-founder',
       agentPossessive: name ? `${name}'s` : "your agent's",
       biz: path === 'business',
     }
@@ -324,8 +324,8 @@ export default function App() {
 
       <main className="shell">
         <div className="intro">
-          <p className="eyebrow">{ctx.biz ? 'Build Your AI Chief of Staff' : 'Build Your AI Agency'}</p>
-          <h1 className="intro-title">{ctx.biz ? 'Build Your AI Chief of Staff' : INTRO.title}</h1>
+          <p className="eyebrow">{ctx.biz ? 'Build Your AI Co-founder' : 'Build Your AI Agency'}</p>
+          <h1 className="intro-title">{INTRO.title}</h1>
           {completed > 0 && !finished && <p className="welcome-back">Welcome back, {student.first_name}.</p>}
           {INTRO.body(ctx).map((p, i) => (
             <p key={i} className="intro-para">
@@ -353,7 +353,7 @@ export default function App() {
               You&apos;re in. The course just opened.
             </h2>
             <p className="finish-body">
-              You built {ctx.agent}, {ctx.biz ? 'a chief of staff that knows your business' : 'a co-founder that knows you'}, checks in on you and lives in your phone. That was the hard part. Your access is below, and every module lives in there.
+              You built {ctx.agent}, {ctx.biz ? 'a co-founder that knows your business' : 'a co-founder that knows you'}, checks in on you and lives in your phone. That was the hard part. Your access is below, and every module lives in there.
             </p>
             {SKOOL_URL && (
               <a className="btn btn-primary" href={SKOOL_URL} target="_blank" rel="noreferrer">
@@ -369,7 +369,7 @@ export default function App() {
               <span className="finish-badge">Day 1</span>
               <h2 id="finish-modal-title" className="finish-title">You&apos;re in. The community just opened.</h2>
               <p className="finish-body">
-                You built {ctx.agent}, {ctx.biz ? 'a chief of staff that knows your business' : 'a co-founder that knows you'}, checks in on you and lives in your phone. That was the hard part. Your next step is inside the community.
+                You built {ctx.agent}, {ctx.biz ? 'a co-founder that knows your business' : 'a co-founder that knows you'}, checks in on you and lives in your phone. That was the hard part. Your next step is inside the community.
               </p>
               {SKOOL_URL && (
                 <a className="btn btn-primary finish-cta" href={SKOOL_URL} target="_blank" rel="noreferrer" autoFocus>
