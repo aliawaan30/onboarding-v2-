@@ -1,18 +1,20 @@
-import { STEPS, TOTAL_STEPS } from '../content/steps'
+import { TOTAL_STEPS, stepsFor } from '../content/steps'
 
 interface Props {
   completed: number
   currentStep: number
   saving: boolean
   saveFailed: boolean
+  /** Business owner path: use its step titles. */
+  biz: boolean
 }
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-export function ProgressBar({ completed, currentStep, saving, saveFailed }: Props) {
+export function ProgressBar({ completed, currentStep, saving, saveFailed, biz }: Props) {
   const finished = completed >= TOTAL_STEPS
-  const label = finished ? 'All 9 steps done' : `Step ${currentStep} of ${TOTAL_STEPS}`
-  const caption = finished ? 'Setup complete' : (STEPS.find((s) => s.n === currentStep)?.title ?? '')
+  const label = finished ? `All ${TOTAL_STEPS} steps done` : `Step ${currentStep} of ${TOTAL_STEPS}`
+  const caption = finished ? 'Setup complete' : (stepsFor(biz).find((s) => s.n === currentStep)?.title ?? '')
 
   return (
     <header className="progress" role="banner">

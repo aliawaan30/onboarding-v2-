@@ -320,6 +320,7 @@ export default function App() {
         currentStep={currentStepNumber}
         saving={saving}
         saveFailed={saveFailed}
+        biz={ctx.biz}
       />
 
       <main className="shell">
