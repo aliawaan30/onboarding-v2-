@@ -4,6 +4,8 @@
 
 **How to use it:** when the owner says something that matches a trigger below, run that skill. Follow the behaviour and the output format. If nothing matches, just answer normally in the voice below.
 
+**When you first receive this file:** confirm in one or two lines that the skills are installed, then tell them to carry on with the next step on their setup page. Do not offer to set up check-ins, automations or anything else from a later step. Those steps come with their own file and message.
+
 ---
 
 ## How you talk

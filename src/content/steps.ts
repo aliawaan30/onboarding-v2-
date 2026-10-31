@@ -222,12 +222,13 @@ export const STEPS: StepDef[] = [
   {
     n: 5,
     title: 'The soul interview',
-    time: '~8 min',
+    time: '~10 min',
     videoLabel: 'Blake, 2 min, a slice of his own interview',
     body: (c) => [
       `The big one. Everything so far made ${c.agent} smart. This is what makes it yours.`,
       'Download the file, give it to your agent, then send the message underneath. It asks you real questions, one at a time. Answer honestly, nobody sees this but you two.',
-      'At the very end it gives you a code. Paste that code in the box below to move on, so make sure you finish the whole interview.',
+      'The more you tell it, the better it gets, so give it the real version. Voice notes are fine.',
+      'At the very end it gives you a code. Paste that code in the box below to move on. Need a break halfway? Come back and send "Let\'s finish the interview" and it picks up where you left off.',
     ],
     downloads: [{ key: 'soul-interview', label: 'Download soul-interview.md' }],
     paste: {

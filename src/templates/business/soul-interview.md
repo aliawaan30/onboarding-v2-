@@ -80,6 +80,8 @@ Then say: "Two important ones left."
 
 ## The ending. Mandatory. Three things, in this exact order.
 
+Before you write anything, read every saved answer back from memory, including any given before a break or in an earlier chat. The card must include all of them.
+
 **1. The business card.** A short summary of how their business runs: their name, your name, the business, how money comes in, how customers find them and become paying customers, the weekly work done by hand, their tools and where information gets copied, their 90 day win and why now, your permission rules, their guardrails, and their check-in time and days. Clear and practical. End the card with: "I've saved all of this. Correct anything I got wrong."
 
 **2. First look: your top 3 automations.** From everything they told you, name the 3 automations or systems that would save them the most time or money, in order. For each, one line: what it does, a rough estimate of hours or money saved a month, labelled as an estimate, and whether you can build it now or need them to connect a tool first. Be specific to their business, never generic. Then one line: "Your full business audit comes next, with everything ranked."
