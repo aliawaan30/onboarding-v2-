@@ -53,6 +53,7 @@ export const StepCard = forwardRef<HTMLElement, Props>(function StepCard(
   const [brand, setBrand] = useState(BRANDS[0])
   const [bizName, setBizName] = useState(() => readSaved('ob-biz-name'))
   const [bizWhere, setBizWhere] = useState(() => readSaved('ob-biz-where'))
+  const [bizSite, setBizSite] = useState(() => readSaved('ob-biz-site'))
 
   const locked = status === 'locked'
   const done = status === 'done'
@@ -121,6 +122,12 @@ export const StepCard = forwardRef<HTMLElement, Props>(function StepCard(
                 .text(ctx)
                 .replace('[BUSINESS]', bizName.trim() || '[your business name]')
                 .replace('[WHERE]', bizWhere.trim() || '[your suburb and city]')
+                .replace(
+                  '[SITE]',
+                  bizSite.trim()
+                    ? ` My website is ${bizSite.trim()}.`
+                    : " I don't have a website, so check you've got the right business before you dig in.",
+                )
               return (
                 <div key={i} className="biz-block">
                   <label className="field-label" htmlFor={`biz-name-${step.n}`}>
@@ -148,6 +155,22 @@ export const StepCard = forwardRef<HTMLElement, Props>(function StepCard(
                     onChange={(e) => {
                       setBizWhere(e.target.value)
                       saveValue('ob-biz-where', e.target.value)
+                    }}
+                  />
+                  <label className="field-label" htmlFor={`biz-site-${step.n}`}>
+                    Your website <span className="field-optional">(if you have one)</span>
+                  </label>
+                  <input
+                    id={`biz-site-${step.n}`}
+                    className="field biz-field"
+                    value={bizSite}
+                    placeholder="For example: harbourplumbing.com.au"
+                    inputMode="url"
+                    autoCapitalize="none"
+                    autoCorrect="off"
+                    onChange={(e) => {
+                      setBizSite(e.target.value)
+                      saveValue('ob-biz-site', e.target.value)
                     }}
                   />
                   <CopyBox label={p.label} text={text} />

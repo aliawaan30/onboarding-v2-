@@ -1666,3 +1666,8 @@ body {
 .biz-block > .copybox {
   margin-top: 16px;
 }
+
+.field-optional {
+  font-weight: 400;
+  color: var(--ink-3);
+}

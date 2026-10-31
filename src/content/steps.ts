@@ -422,7 +422,7 @@ const BUSINESS_OVERRIDES: Record<number, Partial<StepDef>> = {
     videoLabel: '',
     body: (c) => [
       `Before ${c.agent} asks you a single question, it goes and does its homework. It finds your business on Google, reads your reviews, checks your website and looks at who you compete with. Just like a consultant would before a first meeting.`,
-      '1. Type your business name and your suburb in the boxes below. The message fills itself in.',
+      '1. Type your business name, your suburb and your website in the boxes below. The website helps it find the right business, so add it if you have one. The message fills itself in.',
       `2. Copy it, send it to ${c.agent}, then grab a coffee. It takes about 5 to 7 minutes.`,
     ],
     prompts: [
@@ -430,12 +430,12 @@ const BUSINESS_OVERRIDES: Record<number, Partial<StepDef>> = {
         label: 'Send this message',
         bizFields: true,
         text: () =>
-          "My business is [BUSINESS] in [WHERE]. Look me up before we start. Find my Google listing, my rating and reviews, my website and socials, and the competitors near me. Tell me what customers love about us, what my website is missing, and where you think I'm losing customers. Don't connect or change anything.",
+          "My business is [BUSINESS] in [WHERE].[SITE] Look me up before we start. Find my Google listing, my rating and reviews, my website and socials, and the competitors near me. Tell me what customers love about us, what my website is missing, and where you think I'm losing customers. Don't connect or change anything.",
       },
     ],
     callout: () => 'Not on Google yet, or a brand new business? Send it anyway. It tells you what it found and what that means for you.',
     expect: (c) =>
-      `${c.agent} comes back with your rating and reviews, what customers love, what your website is missing and who you are up against. All real, nothing made up. If it cannot find you, it asks for your website or Google link.`,
+      `${c.agent} first shows which business it found, with the address and phone number, so you know it is really you. Then your rating and reviews, what customers love, what your website is missing and who you are up against. If it finds more than one match, it asks which one is you first.`,
     gate: { kind: 'tick', label: 'Wow. Next' },
   },
   5: {
@@ -463,7 +463,7 @@ const BUSINESS_OVERRIDES: Record<number, Partial<StepDef>> = {
     time: '~10 min',
     body: (c) => [
       `This is where ${c.agent} starts earning its keep. It reads your last 30 days of email and finds the money slipping through: enquiries nobody answered, quotes never chased, invoices still unpaid. Then it drafts the replies for you.`,
-      `1. Send the first message. A Gmail box appears in the chat. Tap your account, then Allow. A Calendar box follows, do the same. Both are read only, so ${c.agent} can look but cannot send, delete or change anything.`,
+      `1. Send the first message. A Gmail box appears in the chat. Tap your account, then Allow. A Calendar box follows, do the same. ${c.agent} only reads and drafts. It never sends, deletes or changes anything without your yes.`,
       '2. When it says you are connected, send the second message. It takes a few minutes.',
       '3. Read it properly. It ends with your full business audit, ranked by money and time saved.',
     ],
