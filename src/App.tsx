@@ -12,7 +12,8 @@ import { Signup } from './components/Signup'
 import { ProgressBar } from './components/ProgressBar'
 import { StepCard, TickIcon, type StepStatus } from './components/StepCard'
 import { LoomEmbed } from './components/LoomEmbed'
-import { SKOOL_URL } from './config/app'
+import { DiscordIcon } from './components/DiscordIcon'
+import { DISCORD_URL, SKOOL_URL } from './config/app'
 import { setFilePath } from './lib/files'
 
 type Phase = 'loading' | 'signed-out' | 'no-row' | 'ready'
@@ -361,6 +362,12 @@ export default function App() {
                 Open the community
               </a>
             )}
+            {DISCORD_URL && (
+              <a className="btn btn-discord" href={DISCORD_URL} target="_blank" rel="noreferrer">
+                <DiscordIcon />
+                Join our Discord
+              </a>
+            )}
           </div>
         )}
 
@@ -375,6 +382,12 @@ export default function App() {
               {SKOOL_URL && (
                 <a className="btn btn-primary finish-cta" href={SKOOL_URL} target="_blank" rel="noreferrer" autoFocus>
                   Join the community
+                </a>
+              )}
+              {DISCORD_URL && (
+                <a className="btn btn-discord" href={DISCORD_URL} target="_blank" rel="noreferrer">
+                  <DiscordIcon />
+                  Join our Discord
                 </a>
               )}
               <button type="button" className="btn btn-ghost finish-close" onClick={closeFinish}>
